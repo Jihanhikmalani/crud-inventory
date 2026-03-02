@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tambah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>form tambah barang</h1>
+    
+    <form id="formTambah">
+    
+      <label>Nama Barang</label>
+      <input type="text" id="namaBarang" />
+      
+      <label>Harga</label>
+      <input type="text" id="harga" />
+      
+      <label>Stok</label>
+    <input type="text" id="stok" />
+      <button id="tombol" type="submit">simpan</button>
+    <a href="daftar.html">dafta.html</a>
+    </form>
+  </div>
+  
+  <script type="module">
+    import { tambahDataBarang } from './main.js'
+    
+    //mengirimkan data siswa dari form
+    const formTambah = document.getElementById('formTambah')
+    
+    //event ketika form disubmit
+    formTambah.addEventListener('submit', function(e) {
+      //mencegah reload halaman
+      e.preventDefault()
+      
+      //eksekusi fungsi tambah data siswa
+      tambahDataBarang()
+    })
+  </script>
+</body>
+
+</html>

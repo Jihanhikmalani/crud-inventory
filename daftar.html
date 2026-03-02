@@ -9,18 +9,16 @@
 </head>
 <body>
   
+  <div class="container">
   <h1>Daftar Barang</h1>
   
   <a href="index.html">Beranda</a>
-  
-  <div class="container">
-  
+  <br />
     <a href="tambah.html" class="button">Tambah Barang</a>
-    
       <table>
       <thead>
         <tr>
-          <th>No</th>
+         <th>No</th>
           <th>Nama Barang</th>
           <th>Harga</th>
           <th>Stok</th>
@@ -28,11 +26,15 @@
         </tr>
       </thead>
       <tbody id="tabelData"></tbody>
-      <table>
-    
+      </table>
   </div>
   
+  <script type="module">
+    import {tampilkanDaftarBarang} from './main.js'
+    
+    tampilkanDaftarBarang()
+  </script>
   
-  <script src="main.js"></script>
+  
 </body>
 </html>

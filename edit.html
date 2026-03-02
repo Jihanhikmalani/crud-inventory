@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ubah data barang</title>
+  
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+    <h1>form ubah barang</h1>
+    
+    <form id="formUbah">
+      <label>NamaBarang</label>
+      <input type="text" id="NamaBarang" />
+      
+      <label>Harga</label>
+      <input type="text" id="Harga" />
+      
+      <label>Stok</label>
+      <input type="text" id="Stok"
+      </select>
+      <button id="tombol" type="submit">simpan</button>
+      
+    </form>
+    <a href="daftar.html">dafta.Barang</a>
+  </div>
+  
+    <script type="module">
+    import { ambilDataBarang, ubahDataBarang } from './main.js'
+    
+    // mengambil id dari URL 
+    const urlParams = new URLSearchParams (window.location.search)
+    const idBarang = urlParams.get('id')
+    console.log(idBarang)
+    
+    // mengisi form dengan data siswa yang diambil dari Firestore
+    const barang = await ambilDataBarang(idBarang)
+    console.log(idBarang)
+    
+    document.getElementById('NamaBarang').value = barang.namaBarang
+    document.getElementById('Harga').value = barang.harga
+    document.getElementById('Stok').value =barang.stok
+    
+    const formUbah = document.getElementById('formUbah')
+    
+    formUbah.addEventListener('submit', function (e) {
+      // mencegah reload halaman
+      e.preventDefault()
+    
+    const namaBarang = document.getElementById('NamaBarang').value
+    const harga = document.getElementById('Harga').value
+    const stok = document.getElementById('Stok').value
+    
+    // eksekusi fungsi ubah data siswa 
+    ubahDataBarang(idBarang, namaBarang, harga, stok)
+    })
+    </script>
+</body>
+</html>
